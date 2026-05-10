@@ -23,19 +23,18 @@ int main() {
             cout << "Выход из программы." << endl;
             break;
         }
+
         else if (command == "add") {
             string item;
             cin >> item;
-
             back_inserter(inventory) = item;
-            
             cout << "Добавлено: " << item << endl;
         }
+
         else if (command == "delete") {
             string item;
             cin >> item;
             size_t old_size = inventory.size();
-
             auto it = remove(inventory.begin(), inventory.end(), item);
             inventory.erase(it, inventory.end());
 
@@ -44,8 +43,6 @@ int main() {
             } else {
                 cout << "Предмет \"" << item << "\" не найден в инвентаре." << endl;
             }
-            
-            cout << "Удалено: " << item << endl;
         }
         else if (command == "inventory") {
             if (inventory.empty()) {
